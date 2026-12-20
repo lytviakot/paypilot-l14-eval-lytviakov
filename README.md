@@ -1,3 +1,25 @@
+# PayPilot CI agent and Self-Healing Policy (L14 homework)
+
+Built on top of the L13 gate (history kept below).
+
+- Self-Healing Policy: [docs/self-healing-policy.md](docs/self-healing-policy.md) (Ukrainian: [docs/self-healing-policy.uk.md](docs/self-healing-policy.uk.md))
+- Heal report (measurement, part A of the template): [evals/healer/heal_report.md](evals/healer/heal_report.md)
+- Red build set, labelled before the healer run: [evals/healer/red_builds.jsonl](evals/healer/red_builds.jsonl), reports in `evals/healer/red_builds/B1..B10/`
+- Healer outputs: `evals/healer/triage_result.json`, `heal_result.json`, `proposals/`, `score.json`
+- CI agent: [evals/agent/triage.py](evals/agent/triage.py) (`review` / `triage` / `heal`), job `triage` in [.github/workflows/eval-gate.yml](.github/workflows/eval-gate.yml)
+- Red PR with the agent comment: [PR #1](https://github.com/lytviakot/paypilot-l14-eval-lytviakov/pull/1) (closed without merge)
+- Green PR with a healer proposal applied by hand: [PR #2](https://github.com/lytviakot/paypilot-l14-eval-lytviakov/pull/2), record [docs/agent-fixes/B4-LIM-003.md](docs/agent-fixes/B4-LIM-003.md)
+
+Commands (Makefile targets `triage`, `heal`, `heal-report`):
+
+```bash
+docker compose run --rm --entrypoint python eval evals/agent/triage.py triage --builds evals/healer/red_builds.jsonl --out evals/healer/triage_result.json
+docker compose run --rm --entrypoint python eval evals/agent/triage.py heal --builds evals/healer/red_builds.jsonl --triage-json evals/healer/triage_result.json --proposals-dir evals/healer/proposals --out evals/healer/heal_result.json
+docker compose run --rm --entrypoint python eval scripts/heal_report.py --healer-dir evals/healer
+```
+
+---
+
 # PayPilot CI quality gate (L13 homework)
 
 - Gate policy: [docs/gate-policy.md](docs/gate-policy.md) (Ukrainian: [docs/gate-policy.uk.md](docs/gate-policy.uk.md))
