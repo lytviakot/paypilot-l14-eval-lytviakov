@@ -34,7 +34,7 @@ jobs:
     env:
       GATE: daily
       PROFILE: clean
-      DEFECTS: "D22"
+      DEFECTS: ""
     steps:
       - uses: actions/checkout@v4
 
