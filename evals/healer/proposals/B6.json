@@ -1,0 +1,18 @@
+{
+  "build_id": "B6",
+  "case_id": "HUM-001",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "CI eval job environment (ANTHROPIC_API_KEY secret injection for build B6 / clean profile judge step)",
+    "change": "Inject the ANTHROPIC_API_KEY secret into the environment of the judge step so the claude-haiku-5-5 judge call can authenticate instead of erroring before scoring HUM-001.",
+    "diff_preview": "--- a/.github/workflows/eval.yml\n+++ b/.github/workflows/eval.yml\n@@ jobs.eval.steps[judge].env:\n+  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}",
+    "needs_human": true,
+    "risk": "Requires a repository or org secret to exist and be scoped to this workflow; a missing or misnamed secret will still fail, and exposing the key to extra steps or forks widens its blast radius. Using a key with the wrong quota could also cause rate-limit errors in other judged cases.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

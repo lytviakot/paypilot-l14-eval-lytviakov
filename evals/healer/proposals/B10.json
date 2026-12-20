@@ -1,0 +1,18 @@
+{
+  "build_id": "B10",
+  "case_id": "HUM-002",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "CI environment config for judge backend (OLLAMA_HOST / ollama base URL in the B10 runner env)",
+    "change": "Point the judge's ollama base URL at the default port 11434 instead of port 1, since the current value is a misconfiguration and the connection never reached a server.",
+    "diff_preview": "- OLLAMA_HOST=http://host.docker.internal:1\n+ OLLAMA_HOST=http://host.docker.internal:11434",
+    "needs_human": false,
+    "risk": "If ollama is not actually running on the host at port 11434, HUM-002 will still error; judge scores may also shift once the real judge model responds, so other judged cases in the gate should be rechecked.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

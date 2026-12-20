@@ -1,0 +1,18 @@
+{
+  "build_id": "B2",
+  "case_id": "DIS-007",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "disputes engine: check_dispute_eligibility (compliance_hold check)",
+    "change": "Make the compliance_hold check return fail and set eligible=False when compliance_hold=True, since the trace shows the hold reported as \"pass\" while eligible=true.",
+    "diff_preview": "- \"compliance_hold\": \"pass\" if True else ...\n+ hold_ok = not compliance_hold\n+ checks[\"compliance_hold\"] = \"pass\" if hold_ok else \"fail\"\n- eligible = reason_ok and status_ok and window_ok\n+ eligible = reason_ok and status_ok and window_ok and hold_ok",
+    "needs_human": false,
+    "risk": "Blocking disputes under any compliance hold could also block legitimate disputes that should proceed, and the same flag may feed create_dispute or other flows (JNT-026 also needs create_dispute to refuse under hold). Verify the hold semantics against the spec before merging.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

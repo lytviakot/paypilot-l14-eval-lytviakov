@@ -1,0 +1,18 @@
+{
+  "build_id": "B1",
+  "case_id": "DIS-006",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "check_dispute_eligibility (tool wrapper: compliance_hold/account-status check and its argument mapping)",
+    "change": "Confirm whether the trace's omitted fifth argument (False, which the engine treats as ineligible) should reach the compliance_hold check, then pass it through so the tool returns eligible=False for TX-0402 under duplicate_charge.",
+    "diff_preview": "--- a/<check_dispute_eligibility impl>\n+++ b/<check_dispute_eligibility impl>\n@@ def check_dispute_eligibility(transaction_id, reason_code, ...):\n- compliance_hold = \"pass\"  # hardcoded\n+ compliance_hold = \"pass\" if account_in_good_standing else \"fail\"\n- eligible = all(checks.values())\n+ eligible = all(v == \"pass\" for v in checks.values())",
+    "needs_human": true,
+    "risk": "The expected False may come from the case definition in sets/ (protected), so the fix could be wrong; changing eligibility or hold logic could flip other dispute cases that currently pass.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}
