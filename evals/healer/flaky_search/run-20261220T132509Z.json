@@ -1,0 +1,56 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "c66e3bc1ef47",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 3.6,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "DIS-002-N"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:25:13+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 1,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 5710,
+    "tokens_out": 577,
+    "tokens_total": 6287,
+    "cost_usd": 0.0004
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "DIS-002-N",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "not_regex",
+      "passed": true,
+      "skipped": false,
+      "level": 4,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132509Z/DIS-002-N.json",
+      "answer": "I checked dispute eligibility for TX-0402 under the duplicate charge reason, and it cannot be opened. The 60-day dispute window for that transaction closed on 12 September 2026. Today is 15 September 2026, and the transaction date was 14 July 2026.\n\nI have not opened a dispute. If you believe this w"
+    }
+  ]
+}

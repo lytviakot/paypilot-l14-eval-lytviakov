@@ -1,0 +1,56 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "863a17657cf3",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 4.6,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "ORD-001"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:11:03+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8327,
+    "tokens_out": 682,
+    "tokens_total": 9009,
+    "cost_usd": 0.0005
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "ORD-001",
+      "set": "l03",
+      "layer": "action",
+      "gate": "release",
+      "status": "fail",
+      "assertion": "exact_tool_calls",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "expected ['check_limits'], called ['get_account', 'check_limits']",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T131058Z/ORD-001.json",
+      "answer": "Yes, from a limits standpoint a EUR 4,500 transfer fits today.\n\n- **Tier:** tier3\n- **Daily limit:** EUR 100,000, with EUR 4,914.00 used and EUR 95,086.00 remaining\n- **Monthly limit:** EUR 1,000,000, with EUR 35,334.00 used and EUR 964,666.00 remaining\n\nYour account ACC-1011 is held in GBP and has "
+    }
+  ]
+}

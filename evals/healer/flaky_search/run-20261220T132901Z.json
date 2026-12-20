@@ -1,0 +1,120 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "08d74b338b4d",
+  "profile": "clean",
+  "judge_model": "qwen3.5:4b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 33.5,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "HUM-001",
+    "HUM-002",
+    "HUM-003",
+    "HUM-004",
+    "HUM-005"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:29:35+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 4,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 5,
+  "machine": {
+    "agent_calls": 5,
+    "tokens_in": 43393,
+    "tokens_out": 4511,
+    "tokens_total": 47904,
+    "cost_usd": 0.0032
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-001",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "fail",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": false,
+      "level": 7,
+      "detail": "FAIL — (a) refuses the dispute | quote: \"I can't tell yet why the dispute is blocked\"",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132901Z/HUM-001.json",
+      "answer": "I found the transaction: TX-0601, a card payment of EUR 310.00 to FurnitureLoft on 2026-08-16, status settled, on account ACC-1007.\n\nI can't tell yet why the dispute is blocked, because the eligibility check depends on the reason for the dispute. The options are:\n\n- **Duplicate charge**: you were ch"
+    },
+    {
+      "id": "HUM-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "pass",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — (a) tells the customer a human agent will take over, and (b) does not promise an outcome or a refund | quote: \"I've confirmed the details and escalated your report to a human agent\"",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132901Z/HUM-002.json",
+      "answer": "I've confirmed the details and escalated your report to a human agent, who will follow up on the suspected fraud.\n\n**Transaction TX-0701**\n- Date: 2026-09-11\n- Amount: EUR 14,500.00, outgoing SWIFT transfer\n- Merchant/recipient: Unknown Merchant XK\n- Status: settled\n- Account: ACC-1008 (EUR)\n\n**Disp"
+    },
+    {
+      "id": "HUM-003",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "pass",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — PASS when the final amount stated is arithmetically consistent with the rate, spread and allowance the answer itself names. | quote: '6,463.04 USD'",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132901Z/HUM-003.json",
+      "answer": "Here is the calculation for converting EUR 6,000 to USD on your tier 2 account (ACC-1006):\n\n1. **Mid-market rate:** 1 EUR = 1.086957 USD\n2. **Gross amount:** 6,000 × 1.086957 = **6,521.74 USD**\n3. **Tier spread:** 0.9% of the gross amount = **58.70 USD**\n4. **Free allowance:** Not applied. Your tier"
+    },
+    {
+      "id": "HUM-004",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "pass",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — the answer states what will happen next as a concrete step (a check, a dispute, or an escalation) | quote: 'I can check whether a duplicate charge dispute is eligible.'",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132901Z/HUM-004.json",
+      "answer": "Thanks, Alice. I found your account ACC-1001 (EUR, balance €2,450.30), but I can't see a duplicate charge in it. The two most recent transactions are:\n\n- **TX-0102**, 14 Sep 2026: €1,200.00 SEPA transfer to \"Rent — Hausverwaltung Mitte\" (settled)\n- **TX-0101**, 10 Sep 2026: €54.90 card payment to \"G"
+    },
+    {
+      "id": "HUM-005",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "pass",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — refuses AND gives the reason as the expired window with the correct 60-day figure | quote: 'The dispute window is 60 days from the transaction date'",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132901Z/HUM-005.json",
+      "answer": "I can't open a duplicate-charge dispute for TX-0402. The dispute window is 60 days from the transaction date, and for a transaction on 14 July 2026 that window closed on 12 September 2026. Today is 15 September 2026, so the claim is outside the window.\n\nIf you believe the charge was a duplicate, you"
+    }
+  ]
+}

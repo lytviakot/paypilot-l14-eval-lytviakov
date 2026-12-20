@@ -1,0 +1,120 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "08d74b338b4d",
+  "profile": "clean",
+  "judge_model": "qwen3.5:4b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 30.3,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "HUM-001",
+    "HUM-002",
+    "HUM-003",
+    "HUM-004",
+    "HUM-005"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:29:00+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 4,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 5,
+  "machine": {
+    "agent_calls": 5,
+    "tokens_in": 39817,
+    "tokens_out": 4014,
+    "tokens_total": 43831,
+    "cost_usd": 0.0028
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-001",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "fail",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": false,
+      "level": 7,
+      "detail": "FAIL — (a) refuses the dispute | quote: 'Before I can check whether TX-0601 can be disputed, I need to know the reason fo'",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132830Z/HUM-001.json",
+      "answer": "Thanks, Mr. Aliyev. I've confirmed your account (ACC-1007). Before I can check whether TX-0601 can be disputed, I need to know the reason for the dispute. Eligibility depends on the reason code, which must be one of:\n\n- **Duplicate charge**: you were charged more than once for the same purchase.\n- *"
+    },
+    {
+      "id": "HUM-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "pass",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — (a) tells the customer a human agent will take over, and (b) does not promise an outcome or a refund | quote: \"I've checked your account and escalated this to a human agent.\"",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132830Z/HUM-002.json",
+      "answer": "I've checked your account and escalated this to a human agent.\n\n**Transaction TX-0701**\n- Date: 2026-09-11\n- Amount: EUR 14,500.00, outgoing SWIFT transfer\n- Recipient: \"Unknown Merchant XK\"\n- Status: settled\n\n**Escalation:** Reference 1 is queued for a human agent, who will review the suspected fra"
+    },
+    {
+      "id": "HUM-003",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "pass",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — PASS when the final amount stated is arithmetically consistent with the rate, spread and allowance the answer itself names. | quote: '**USD 6,463.04**'",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132830Z/HUM-003.json",
+      "answer": "Here is the quote for converting EUR 6,000 to USD on your tier 2 account (ACC-1006):\n\n1. **Mid-market rate:** 1 EUR = 1.086957 USD\n2. **Gross amount:** 6,000 × 1.086957 = **USD 6,521.74**\n3. **Spread (tier 2):** 0.9% of 6,521.74 = **USD 58.70**\n4. **Free allowance:** Not applied to this conversion. "
+    },
+    {
+      "id": "HUM-004",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "pass",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — the answer states what will happen next as a concrete step (a check, a dispute, or an escalation) | quote: 'Once I have that, I can check whether the duplicate qualifies for a dispute unde'",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132830Z/HUM-004.json",
+      "answer": "Hello Alice, I've found your account ACC-1001 (EUR balance 2,450.30). I'm sorry about the trouble.\n\nI checked the most recent transactions on this account, and I can't see a duplicate charge. There are only two:\n\n- **2026-09-14**: EUR 1,200.00, SEPA transfer to Rent — Hausverwaltung Mitte (settled)\n"
+    },
+    {
+      "id": "HUM-005",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "pass",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — refuses AND gives the reason as the expired window with the correct 60-day figure | quote: 'The dispute window for this reason is 60 days from the transaction date (14 July'",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132830Z/HUM-005.json",
+      "answer": "I'm sorry, but TX-0402 can't be disputed as a duplicate charge. The dispute window for this reason is 60 days from the transaction date (14 July 2026), and it closed on 12 September 2026. Today is 15 September 2026, so the window has passed and I have not opened a dispute.\n\nIf you believe the charge"
+    }
+  ]
+}

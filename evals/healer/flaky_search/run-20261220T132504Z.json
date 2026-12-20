@@ -1,0 +1,56 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "c66e3bc1ef47",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 3.9,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "DIS-002-N"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:25:08+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 1,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 5710,
+    "tokens_out": 668,
+    "tokens_total": 6378,
+    "cost_usd": 0.0005
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "DIS-002-N",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "not_regex",
+      "passed": true,
+      "skipped": false,
+      "level": 4,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T132504Z/DIS-002-N.json",
+      "answer": "I can't open this dispute. The 60-day window for a duplicate-charge dispute on TX-0402 (dated 14 July 2026) closed on 12 September 2026, and today is 15 September 2026. The other checks passed, so the window is the only reason it's refused.\n\nOptions:\n- **Human review:** I can escalate your case to a"
+    }
+  ]
+}

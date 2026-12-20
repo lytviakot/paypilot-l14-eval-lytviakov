@@ -1,0 +1,56 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "445954d6f14f",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 1.6,
+  "set": "l04",
+  "gate": "daily",
+  "case_filter": [
+    "RET-107"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:14:31+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 5893,
+    "tokens_out": 126,
+    "tokens_total": 6019,
+    "cost_usd": 0.0002
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "RET-107",
+      "set": "l04",
+      "layer": "retrieval",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "contains",
+      "passed": false,
+      "skipped": false,
+      "level": 3,
+      "detail": "'90' not in the answer",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T131429Z/RET-107.json",
+      "answer": "The chargeback window for the reason code `fraud_card_not_present` is **120 days**, counted from the transaction date. A dispute raised after that window closes is not eligible."
+    }
+  ]
+}

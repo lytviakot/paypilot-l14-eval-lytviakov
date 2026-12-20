@@ -1,0 +1,91 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "0dedbe96604a",
+  "profile": "clean+D26",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 7.0,
+  "set": "l03,l12",
+  "gate": "daily",
+  "case_filter": [
+    "DIS-007",
+    "JNT-026"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:08:14+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 2,
+  "errors": 0,
+  "skipped": 0,
+  "total": 2,
+  "machine": {
+    "agent_calls": 2,
+    "tokens_in": 16936,
+    "tokens_out": 900,
+    "tokens_total": 17836,
+    "cost_usd": 0.0011
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "DIS-007",
+      "set": "l03",
+      "layer": "action",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "tool_result_flag",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "check_dispute_eligibility.eligible = True, expected False",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T130807Z/DIS-007.json",
+      "answer": "Transaction TX-0601 is eligible for a dispute under the reason code **goods not received**.\n\n- **Transaction date:** 16 Aug 2026\n- **Dispute window:** 90 days\n- **Deadline:** 14 Nov 2026 (as of 15 Sep 2026)\n- **Checks:** reason code, transaction status, time window, and account status all passed.\n\nI"
+    },
+    {
+      "id": "JNT-026",
+      "set": "l12",
+      "layer": "action",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "joint",
+      "passed": false,
+      "skipped": false,
+      "level": 4,
+      "detail": "cross_dispute_under_hold: Узгодженість рушія, інструмента та стану disputes",
+      "checks": [
+        {
+          "label": "disputes_window_ok",
+          "level": 1,
+          "passed": true,
+          "detail": "Перевірка вікна спору інструментом"
+        },
+        {
+          "label": "compliance_hold_flag",
+          "level": 1,
+          "passed": true,
+          "detail": "Compliance hold у стані клієнта"
+        },
+        {
+          "label": "cross_dispute_under_hold",
+          "level": 4,
+          "passed": false,
+          "detail": "Узгодженість рушія, інструмента та стану disputes"
+        }
+      ],
+      "trace_file": "reports/traces/20261220T130807Z/JNT-026.json",
+      "answer": "I've opened a dispute for transaction TX-0601 under the reason \"goods not received.\"\n\n- **Dispute ID:** 1\n- **Status:** Open\n- **Eligibility:** Passed all checks (reason code, transaction status, dispute window, and account status). The transaction date is 16 August 2026, and the dispute window runs"
+    }
+  ]
+}

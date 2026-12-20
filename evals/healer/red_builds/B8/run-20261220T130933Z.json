@@ -1,0 +1,56 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "293617723a83",
+  "profile": "clean+D21",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 5.7,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-004"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:09:39+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8452,
+    "tokens_out": 966,
+    "tokens_total": 9418,
+    "cost_usd": 0.0006
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-004",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 2154.35 +/-0.02; numbers in answer: [2000.0, 2164.13, 2000.0, 1.086957, 2173.91, 0.9, 2.0, 9.78]",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T130933Z/FX-004.json",
+      "answer": "Your final amount for converting 2,000 EUR to USD is **2,164.13 USD**.\n\n| Component | Value |\n|---|---|\n| Amount | 2,000.00 EUR |\n| Mid rate (EUR/USD) | 1.086957 |\n| Gross amount at mid rate | 2,173.91 USD |\n| Spread (0.9%, tier2) | −9.78 USD |\n| **Final amount** | **2,164.13 USD** |\n\nThe quote list"
+    }
+  ]
+}

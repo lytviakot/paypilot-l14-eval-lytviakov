@@ -1,0 +1,56 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "4a2574f4eb57",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 2.3,
+  "set": "l04",
+  "gate": "daily",
+  "case_filter": [
+    "RET-101"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:14:35+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 5880,
+    "tokens_out": 301,
+    "tokens_total": 6181,
+    "cost_usd": 0.0003
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "RET-101",
+      "set": "l04",
+      "layer": "retrieval",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "contains",
+      "passed": false,
+      "skipped": false,
+      "level": 3,
+      "detail": "'1.2%' not in the answer",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T131433Z/RET-101.json",
+      "answer": "The FX spread for a Tier 1 account is **1.5%** over the mid-market rate.\n\nThe spread applies only after the monthly free conversion allowance is used up. For Tier 1, that allowance is **EUR 500 per month**. Conversions within the allowance carry no spread.\n\nFor Tier 2 the figures are 0.9% with a EUR"
+    }
+  ]
+}

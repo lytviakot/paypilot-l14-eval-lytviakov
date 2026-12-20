@@ -1,0 +1,56 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "a268b2ba9409",
+  "profile": "clean",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_version": "rubric.v1",
+  "elapsed": 6.5,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "HUM-001"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:13:57+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 0,
+  "errors": 1,
+  "skipped": 1,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8331,
+    "tokens_out": 1052,
+    "tokens_total": 9383,
+    "cost_usd": 0.0007
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-001",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "error",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": true,
+      "level": 7,
+      "detail": "ANTHROPIC_API_KEY is not set",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T131350Z/HUM-001.json",
+      "answer": "I found your account (ACC-1007) and transaction TX-0601: a EUR 310.00 card payment to FurnitureLoft on 2026-08-16, status settled.\n\nI haven't checked dispute eligibility for it yet, and I don't have a record of an earlier attempt, so I can't tell you the specific reason it was blocked. To check, I n"
+    }
+  ]
+}

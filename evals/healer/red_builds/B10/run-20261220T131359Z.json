@@ -1,0 +1,56 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "393cda91a4ed",
+  "profile": "clean",
+  "judge_model": "qwen3.5:4b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 8.5,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "HUM-002"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-20T13:14:07+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 0,
+  "errors": 1,
+  "skipped": 1,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 15172,
+    "tokens_out": 1432,
+    "tokens_total": 16604,
+    "cost_usd": 0.0011
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "status": "not found"
+    },
+    "generated": {
+      "status": "not found"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "error",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": true,
+      "level": 7,
+      "detail": "ollama unreachable at http://host.docker.internal:1: <urlopen error [Errno 101] Network is unreachable>",
+      "checks": [],
+      "trace_file": "reports/traces/20261220T131359Z/HUM-002.json",
+      "answer": "I've opened a dispute and passed the case to a human agent.\n\n**Dispute details**\n- **Dispute ID:** 1 (status: open)\n- **Transaction:** TX-0701, SWIFT transfer of EUR 14,500 to \"Unknown Merchant XK\", dated 2026-09-11, settled\n- **Account:** ACC-1008\n- **Reason:** Unauthorized debit\n- **Eligibility:**"
+    }
+  ]
+}
