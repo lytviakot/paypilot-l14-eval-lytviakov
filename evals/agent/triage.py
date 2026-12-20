@@ -92,7 +92,7 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {or_key}"}
         payload = json.dumps({
             "model": model,
-            "max_tokens": 800,
+            "max_tokens": 2000,
             "temperature": 0,
             "reasoning": {"enabled": False},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
@@ -103,7 +103,7 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
         headers = {"Content-Type": "application/json", "x-api-key": ant_key, "anthropic-version": "2023-06-01"}
         payload = json.dumps({
             "model": model,
-            "max_tokens": 800,
+            "max_tokens": 2000,
             "system": system,
             "messages": [{"role": "user", "content": prompt}],
         }).encode("utf-8")
@@ -113,7 +113,7 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {oai_key}"}
         payload = json.dumps({
             "model": model,
-            "max_tokens": 800,
+            "max_tokens": 2000,
             "temperature": 0,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
         }).encode("utf-8")
